@@ -22,14 +22,14 @@ jobs:
       - run: cargo test
 
   clippy:
-    name: Clippy
+    name: Clippy + fmt
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
-          components: clippy
+          components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
-      - run: cargo clippy --all-targets -- -D warnings || true
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
