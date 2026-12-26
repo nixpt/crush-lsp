@@ -2,7 +2,7 @@
 name = "crush-lsp"
 version = "0.1.0"
 edition = "2021"
-description = "Language Server Protocol implementation for Crush — real diagnostics via crush-frontend, LLM-backed hover/explain via pipefish."
+description = "Language Server Protocol implementation for Crush: diagnostics from crush-frontend, completion and hover from the capability catalog and the keyword table."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/nixpt/crush-lsp"
 readme = "README.md"
