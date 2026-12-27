@@ -14,6 +14,8 @@
 //!   - Completion and hover come from Crush itself (see [`assist`]): the
 //!     capability catalog of `crush-run caps --json` ([`catalog`]), the lexer's
 //!     keyword table ([`keywords`]), and the names the document defines.
+//!   - Signature help ([`signature`]) names the call the cursor is in and its
+//!     active argument, from the same catalog and the document's own `fn`s.
 //!     A hover the server knows nothing about can be sent to a local model
 //!     (`ollama::LlmClient`), only when `CRUSH_LSP_LLM_HOVER=1` is set.
 
@@ -21,6 +23,7 @@ pub mod assist;
 pub mod catalog;
 pub mod keywords;
 mod ollama;
+pub mod signature;
 
 use ollama::LlmClient;
 use std::collections::HashMap;
@@ -138,6 +141,11 @@ impl LanguageServer for CrushLanguageServer {
                     ..Default::default()
                 }),
                 hover_provider: Some(HoverProviderCapability::Simple(true)),
+                signature_help_provider: Some(SignatureHelpOptions {
+                    trigger_characters: Some(vec!["(".to_string(), ",".to_string()]),
+                    retrigger_characters: Some(vec![")".to_string()]),
+                    work_done_progress_options: Default::default(),
+                }),
                 diagnostic_provider: Some(DiagnosticServerCapabilities::Options(
                     DiagnosticOptions {
                         identifier: Some("crush-lsp".to_string()),
@@ -200,6 +208,18 @@ impl LanguageServer for CrushLanguageServer {
 
         let items = assist::completions(content, position);
         Ok(Some(CompletionResponse::Array(items)))
+    }
+
+    async fn signature_help(
+        &self,
+        params: SignatureHelpParams,
+    ) -> LspResult<Option<SignatureHelp>> {
+        let uri = params.text_document_position_params.text_document.uri;
+        let position = params.text_document_position_params.position;
+        let documents = self.documents.read().await;
+        Ok(documents
+            .get(&uri)
+            .and_then(|content| signature::signature_help(content, position)))
     }
 
     async fn hover(&self, params: HoverParams) -> LspResult<Option<Hover>> {

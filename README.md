@@ -28,6 +28,11 @@ cargo install --path .
   any of the languages the lexer accepts (`let`, `manau`, `设`, `させ`): what it
   does. On a function the file defines: its parameters and its `@errors`,
   `@reads` and `@writes`.
+- **Signature help.** Inside the arguments of a capability (`fs.read(`) or a
+  function the file defines (`area(2, `): the signature, with the argument
+  the cursor is on highlighted. Capabilities show `arg1`, `arg2`... since the
+  catalog gives their arity, not their names. Works while the file does not
+  parse. Strings, comments, lists and nested calls do not throw the count.
 - **Optional LLM hover.** With `CRUSH_LSP_LLM_HOVER=1`, a hover on anything
   else asks a local model via [pipefish](https://github.com/nixpt/seahorse)
   (`PIPEFISH_URL`, default `http://127.0.0.1:11450`; model `OLLAMA_MODEL`,
@@ -56,6 +61,9 @@ actually do something:
 | `joker.rs`'s `JokerClient` (real, but unused) | not ported yet — see below |
 
 ## Not done yet
+
+- Commas between a lambda's own parameters (`|a, b|`) inside a call's
+  arguments are counted as argument separators by signature help.
 
 - **Code actions.** The original had a `// TODO: Fix AI code actions
   integration` that returned `None` unconditionally; this port also returns
