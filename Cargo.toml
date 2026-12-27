@@ -1,6 +1,6 @@
 [package]
 name = "crush-lsp"
-version = "0.1.0"
+version = "0.1.4"
 edition = "2021"
 description = "Language Server Protocol implementation for Crush: diagnostics from crush-frontend, completion and hover from the capability catalog and the keyword table."
 license = "MIT OR Apache-2.0"
@@ -24,7 +24,7 @@ serde_json = "1"
 async-trait = "0.1"
 lsp-types = "0.94"
 tower-lsp = "0.20"
-reqwest = { version = "0.11", features = ["json"] }
+reqwest = { version = "0.12", features = ["json"] }
 anyhow = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
