@@ -1,6 +1,6 @@
 [package]
 name = "crush-lsp"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Language Server Protocol implementation for Crush — real diagnostics via crush-frontend, LLM-backed hover/explain via pipefish."
 license = "MIT OR Apache-2.0"
