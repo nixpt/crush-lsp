@@ -182,51 +182,62 @@ impl CrushLanguageServer {
     /// Real diagnostics via crush-frontend's actual parser/compiler — replaces
     /// the ported `CSSClient` stub, which always returned zero findings.
     fn real_diagnostics(&self, content: &str) -> Vec<Diagnostic> {
-        match crush_frontend::check_source(content) {
-            Ok((_program, compiler_diags)) => compiler_diags
-                .into_iter()
-                .map(|d| {
-                    let line = d.location.line.saturating_sub(1);
-                    let col = d.location.col.saturating_sub(1);
-                    Diagnostic {
-                        range: Range {
-                            start: Position { line, character: col },
-                            end: Position { line, character: col + 1 },
-                        },
-                        severity: Some(match d.severity {
-                            crush_frontend::diagnostics::DiagnosticSeverity::Error => {
-                                DiagnosticSeverity::ERROR
-                            }
-                            crush_frontend::diagnostics::DiagnosticSeverity::Warning => {
-                                DiagnosticSeverity::WARNING
-                            }
-                        }),
-                        code: Some(NumberOrString::String(d.code.to_string())),
-                        source: Some("crush-lsp".to_string()),
-                        message: match d.hint {
-                            Some(hint) => format!("{} ({hint})", d.message),
-                            None => d.message,
-                        },
-                        ..Default::default()
-                    }
-                })
-                .collect(),
-            Err(e) => {
-                // parse_source doesn't expose structured per-error spans through
-                // this Result — surface the joined message at line 0 rather than
-                // guess a location. Real, just less precise than a compiler
-                // pass that succeeded.
-                vec![Diagnostic {
+        diagnostics_for(content)
+    }
+}
+
+/// The editor severity for a crush-frontend severity. `Note` (and any level a
+/// newer crush-frontend adds: the enum is `#[non_exhaustive]`) is shown as
+/// information, the least severe level, as crush-frontend asks of consumers.
+pub fn severity_of(s: &crush_frontend::diagnostics::DiagnosticSeverity) -> DiagnosticSeverity {
+    use crush_frontend::diagnostics::DiagnosticSeverity as Fe;
+    match s {
+        Fe::Error => DiagnosticSeverity::ERROR,
+        Fe::Warning => DiagnosticSeverity::WARNING,
+        Fe::Note => DiagnosticSeverity::INFORMATION,
+        _ => DiagnosticSeverity::INFORMATION,
+    }
+}
+
+/// The diagnostics for one document's text, from `crush_frontend::check_source`.
+pub fn diagnostics_for(content: &str) -> Vec<Diagnostic> {
+    match crush_frontend::check_source(content) {
+        Ok((_program, compiler_diags)) => compiler_diags
+            .into_iter()
+            .map(|d| {
+                let line = d.location.line.saturating_sub(1);
+                let col = d.location.col.saturating_sub(1);
+                Diagnostic {
                     range: Range {
-                        start: Position { line: 0, character: 0 },
-                        end: Position { line: 0, character: 1 },
+                        start: Position { line, character: col },
+                        end: Position { line, character: col + 1 },
                     },
-                    severity: Some(DiagnosticSeverity::ERROR),
+                    severity: Some(severity_of(&d.severity)),
+                    code: Some(NumberOrString::String(d.code.to_string())),
                     source: Some("crush-lsp".to_string()),
-                    message: e.to_string(),
+                    message: match d.hint {
+                        Some(hint) => format!("{} ({hint})", d.message),
+                        None => d.message,
+                    },
                     ..Default::default()
-                }]
-            }
+                }
+            })
+            .collect(),
+        Err(e) => {
+            // parse_source doesn't expose structured per-error spans through
+            // this Result — surface the joined message at line 0 rather than
+            // guess a location. Real, just less precise than a compiler
+            // pass that succeeded.
+            vec![Diagnostic {
+                range: Range {
+                    start: Position { line: 0, character: 0 },
+                    end: Position { line: 0, character: 1 },
+                },
+                severity: Some(DiagnosticSeverity::ERROR),
+                source: Some("crush-lsp".to_string()),
+                message: e.to_string(),
+                ..Default::default()
+            }]
         }
     }
 }
@@ -342,5 +353,35 @@ impl LanguageServer for CrushLanguageServer {
                 Ok(None)
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crush_frontend::diagnostics::DiagnosticSeverity as Fe;
+
+    #[test]
+    fn severities_map_to_editor_levels() {
+        assert_eq!(severity_of(&Fe::Error), DiagnosticSeverity::ERROR);
+        assert_eq!(severity_of(&Fe::Warning), DiagnosticSeverity::WARNING);
+        assert_eq!(severity_of(&Fe::Note), DiagnosticSeverity::INFORMATION);
+    }
+
+    #[test]
+    fn a_syntax_error_is_one_error_diagnostic() {
+        let d = diagnostics_for("fn main( {");
+        assert_eq!(d.len(), 1);
+        assert_eq!(d[0].severity, Some(DiagnosticSeverity::ERROR));
+        assert!(!d[0].message.is_empty());
+    }
+
+    #[test]
+    fn clean_source_has_no_errors() {
+        let d = diagnostics_for("2 + 3\n");
+        assert!(
+            d.iter().all(|d| d.severity != Some(DiagnosticSeverity::ERROR)),
+            "{d:?}"
+        );
     }
 }
