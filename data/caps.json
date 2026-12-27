@@ -1,0 +1,2059 @@
+[
+  {
+    "argc": 1,
+    "effects": [
+      "akg/read"
+    ],
+    "grant": "--akg",
+    "name": "akg.read",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "akg/read"
+    ],
+    "grant": "--akg",
+    "name": "akg.search",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "akg/write"
+    ],
+    "grant": "--akg",
+    "name": "akg.write",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "append",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "arr_get",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "arr_set",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "portable",
+    "name": "arr_slice",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "time/sleep"
+    ],
+    "grant": "--time",
+    "name": "async.sleep",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.read_u16_be",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.read_u16_le",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.read_u32_be",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.read_u32_le",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.read_u64_be",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.read_u64_le",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.write_u16_be",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.write_u16_le",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.write_u32_be",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.write_u32_le",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.write_u64_be",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "binary.write_u64_le",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "buffer.alloc",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "buffer.freeze",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "buffer.read",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "buffer.write",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.concat",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.from_base64",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.from_hex",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.from_string",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.get",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.len",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.slice",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.to_base64",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.to_hex",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "bytes.to_string",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "always",
+    "name": "caison.parse",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.annotation_history",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.callers",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.decisions",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.definition",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.exhaustive_sites",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.invariants",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.modules",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.stale_temporaries",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.temporaries",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.uncovered_paths",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "codebase/read"
+    ],
+    "grant": "--codebase FILE",
+    "name": "codebase.wip",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.all",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.any",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.chunk",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.entries",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.find",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.flatten",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.includes",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.keys",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.len",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.merge",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.pluck",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.reverse",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.sort_by",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.unique",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.values",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "collections.zip",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "compress.gunzip",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "compress.gzip",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "conv.chr",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "conv.ord",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "conv.parse_float",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "conv.parse_int",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "conv.text",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "conv.to_bool",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "conv.to_float",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "conv.to_int",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "conv.to_str",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "conv.type_of",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "--crypto",
+    "name": "crypto.constant_time_eq",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "--crypto",
+    "name": "crypto.hmac_sha256",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "crypto/random"
+    ],
+    "grant": "--crypto",
+    "name": "crypto.random",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "--crypto",
+    "name": "crypto.sha256",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "--crypto",
+    "name": "crypto.sha512",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "always",
+    "name": "cson.parse",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "env/read"
+    ],
+    "grant": "--env",
+    "name": "env.all",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "env.arch",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "env/read"
+    ],
+    "grant": "--env",
+    "name": "env.get",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "env/read"
+    ],
+    "grant": "--env",
+    "name": "env.home_dir",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "env.os",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "env/read"
+    ],
+    "grant": "--env",
+    "name": "env.temp_dir",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "err.code",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "err.kind",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "err.message",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "err.new",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.append",
+    "returns": false
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.cat",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.cd",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.chmod",
+    "returns": false
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs",
+    "name": "fs.close",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/read",
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.cp",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.exists",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.find",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.is_dir",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.is_file",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.list",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.ls",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.mkdir",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.mv",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/read",
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.open",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.pwd",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.read",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.read_bytes",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs",
+    "name": "fs.read_chunk",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.readlink",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.rm",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs",
+    "name": "fs.seek",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "fs.stat",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.symlink",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.temp_file",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.touch",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.write",
+    "returns": false
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/write"
+    ],
+    "grant": "--fs",
+    "name": "fs.write_chunk",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "has_key",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "int.parse",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "io.eprint",
+    "returns": false
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "stdout/write"
+    ],
+    "grant": "portable",
+    "name": "io.flush",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "always",
+    "name": "io.is_tty",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "stdout/write"
+    ],
+    "grant": "portable",
+    "name": "io.print",
+    "returns": false
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "stdin/read"
+    ],
+    "grant": "portable",
+    "name": "io.read",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "stdin/read"
+    ],
+    "grant": "portable",
+    "name": "io.read_line",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "io.write",
+    "returns": false
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "js.add",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "js.div",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "js.format",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "js.loose_eq",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "js.strict_eq",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "js.truthy",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "json.parse",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "json.stringify",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "json.stringify_pretty",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "lang.capture_begin",
+    "returns": false
+  },
+  {
+    "argc": 0,
+    "effects": [],
+    "grant": "portable",
+    "name": "lang.capture_end",
+    "returns": false
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "lang.marshal",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "make_range",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "portable",
+    "name": "map_get",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.abs",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.atan2",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.ceil",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.cos",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.exp",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.floor",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "math.floordiv",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "math.floormod",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.is_inf",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.is_nan",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.log",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.log10",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.max",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.min",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.pi",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.pow",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "math.power",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.random",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.random_int",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.round",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.seed",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.sin",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.sqrt",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.tan",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "math.truediv",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "math.trunc",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "bus/publish"
+    ],
+    "grant": "--bus",
+    "name": "message_bus.publish",
+    "returns": false
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "bus/recv"
+    ],
+    "grant": "--bus",
+    "name": "message_bus.recv",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "bus/subscribe"
+    ],
+    "grant": "--bus",
+    "name": "message_bus.subscribe",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [
+      "net/http"
+    ],
+    "grant": "--net",
+    "name": "net.http_delete",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "net/http"
+    ],
+    "grant": "--net",
+    "name": "net.http_get",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "net/http"
+    ],
+    "grant": "--net",
+    "name": "net.http_post",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "net/http"
+    ],
+    "grant": "--net",
+    "name": "net.http_put",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "net/http"
+    ],
+    "grant": "--net",
+    "name": "net.http_request",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "net/dns"
+    ],
+    "grant": "--tcp",
+    "name": "net.resolve",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "parallel_map",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "path.basename",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "path.dirname",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "path.extension",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "path.is_absolute",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "path.join",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "path.normalize",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "path.stem",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "process/spawn"
+    ],
+    "grant": "--polyglot",
+    "name": "polyglot.bash",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [
+      "process/spawn"
+    ],
+    "grant": "--polyglot",
+    "name": "polyglot.javascript",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [
+      "process/spawn"
+    ],
+    "grant": "--polyglot",
+    "name": "polyglot.python",
+    "returns": false
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "pop",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "process/spawn"
+    ],
+    "grant": "--process",
+    "name": "process.exec",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "push",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "py.print",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "py.print_sep_end",
+    "returns": false
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "regex.find_all",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "regex.match",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "regex.replace",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "regex.split",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "regex.test",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "result.err",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "result.is_ok",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "result.ok",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "result.unwrap",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "rust.debug",
+    "returns": true
+  },
+  {
+    "argc": 4,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "rust.num",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "rust.str.ends_with",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "rust.str.starts_with",
+    "returns": true
+  },
+  {
+    "argc": 4,
+    "effects": [],
+    "grant": "portable",
+    "name": "seq.slice",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.byte_len",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.char_at",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.chr",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.concat",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.contains",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.ends_with",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.format",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.index_of",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.join",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.len",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.ord",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.pad_left",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.pad_right",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.repeat",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.replace",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "portable",
+    "name": "str.split",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.starts_with",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.substring",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.to_lower",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.to_upper",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.trim",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.trim_end",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "str.trim_start",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [],
+    "grant": "always",
+    "name": "sys.args",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "always",
+    "name": "sys.exit",
+    "returns": false
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "process/read"
+    ],
+    "grant": "--process",
+    "name": "sys.pid",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "system.format_info",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "system.format_node_info",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "system.path_normalize",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "process/read"
+    ],
+    "grant": "--task",
+    "name": "task.list",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "process/spawn"
+    ],
+    "grant": "--task",
+    "name": "task.start",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "process/kill"
+    ],
+    "grant": "--task",
+    "name": "task.stop",
+    "returns": false
+  },
+  {
+    "argc": null,
+    "effects": [
+      "tcp/listen"
+    ],
+    "grant": "--tcp-listen",
+    "name": "tcp.accept",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "tcp/io"
+    ],
+    "grant": "--tcp or --tcp-listen",
+    "name": "tcp.close",
+    "returns": false
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "tcp/connect"
+    ],
+    "grant": "--tcp",
+    "name": "tcp.connect",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "tcp/listen"
+    ],
+    "grant": "--tcp-listen",
+    "name": "tcp.listen",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "tcp/io"
+    ],
+    "grant": "--tcp",
+    "name": "tcp.local_addr",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "tcp/io"
+    ],
+    "grant": "--tcp",
+    "name": "tcp.peer_addr",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "--tcp or --tcp-listen",
+    "name": "tcp.ping",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "tcp/io"
+    ],
+    "grant": "--tcp or --tcp-listen",
+    "name": "tcp.recv",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "tcp/io"
+    ],
+    "grant": "--tcp",
+    "name": "tcp.recv_bytes",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "tcp/io"
+    ],
+    "grant": "--tcp or --tcp-listen",
+    "name": "tcp.send",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [
+      "tcp/listen"
+    ],
+    "grant": "--tcp-listen",
+    "name": "tcp.tls_accept",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "tcp/connect"
+    ],
+    "grant": "--tcp",
+    "name": "tcp.tls_wrap",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "term/output"
+    ],
+    "grant": "--term",
+    "name": "term.raw",
+    "returns": false
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "term/input"
+    ],
+    "grant": "--term",
+    "name": "term.read_key",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "term/output"
+    ],
+    "grant": "--term",
+    "name": "term.size",
+    "returns": true
+  },
+  {
+    "argc": 3,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "text.cut",
+    "returns": true
+  },
+  {
+    "argc": null,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "text.grep",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "text.head",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "text.sort",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "text.tail",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "text.uniq",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "fs/read"
+    ],
+    "grant": "--fs-read-only",
+    "name": "text.wc",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "time/read"
+    ],
+    "grant": "--time",
+    "name": "time.elapsed",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "time.format",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "time/read"
+    ],
+    "grant": "--time",
+    "name": "time.now",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "time/read"
+    ],
+    "grant": "--time",
+    "name": "time.now_iso",
+    "returns": true
+  },
+  {
+    "argc": 0,
+    "effects": [
+      "time/read"
+    ],
+    "grant": "--time",
+    "name": "time.now_ms",
+    "returns": true
+  },
+  {
+    "argc": 2,
+    "effects": [],
+    "grant": "stdlib (default; --no-stdlib)",
+    "name": "time.parse",
+    "returns": true
+  },
+  {
+    "argc": 1,
+    "effects": [
+      "time/sleep"
+    ],
+    "grant": "--time",
+    "name": "time.sleep",
+    "returns": true
+  }
+]

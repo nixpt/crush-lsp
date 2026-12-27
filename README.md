@@ -13,28 +13,37 @@ cargo install --path .
   — the actual Crush compiler frontend — and genuine parse/compiler errors are
   published as LSP diagnostics. Not a stub, not a mock: try opening a file with
   a syntax error and you'll get a real one back.
-- **Completions.** A static, hand-written completion dictionary for Crush's
-  capability API (`fs.*`, `net.*`, `crypto.*`, `db.*`, `exec.*`) plus general
-  language keywords. Fast (no network round-trip), context-aware (triggers on
-  `.` and switches by the preceding namespace), and honest about being static
-  — not machine-learned, just accurate.
-- **Hover.** Calls out to a live LLM via [pipefish](https://github.com/nixpt/seahorse)
-  (`PIPEFISH_URL`, defaults to `http://127.0.0.1:11450`) to explain the line
-  under the cursor. This is a real network call to a real model — quality
-  depends on whatever model pipefish has loaded (defaults to
-  `llama3.2-1b.Q8_0`; override with `OLLAMA_MODEL`). A small local model won't
-  always know Crush-specific semantics, but the wiring is genuine end-to-end.
+- **Completions.** From Crush itself, not a hand-written list:
+  - after `fs.` (or any capability namespace): that namespace's capabilities,
+    each with its arity, its effects and the `crush run` grant it needs;
+  - elsewhere: the lexer's keywords, the capability namespaces, the bare
+    built-ins (`len`, `push`, ...) and the functions, structs and variables
+    the file defines.
+
+  The capabilities come from `data/caps.json`, the output of
+  `crush-run caps --json`. Refresh it with `scripts/update-caps.sh` when
+  crush-ast adds or renames a capability.
+- **Hover.** On a capability: its signature, grant and effects. On a
+  namespace: how many capabilities it has and their grants. On a keyword, in
+  any of the languages the lexer accepts (`let`, `manau`, `设`, `させ`): what it
+  does. On a function the file defines: its parameters and its `@errors`,
+  `@reads` and `@writes`.
+- **Optional LLM hover.** With `CRUSH_LSP_LLM_HOVER=1`, a hover on anything
+  else asks a local model via [pipefish](https://github.com/nixpt/seahorse)
+  (`PIPEFISH_URL`, default `http://127.0.0.1:11450`; model `OLLAMA_MODEL`,
+  default `llama3.2-1b.Q8_0`) to explain the line. It is off by default: it
+  sends the line to the model on every hover and waits for the answer.
 
 ## Where this came from
 
 Ported from `exosphere/crates/ai/services/lsp` ("AI Native LSP Server"), which
-had real `tower-lsp` protocol scaffolding and this same completion dictionary,
+had real `tower-lsp` protocol scaffolding and a hand-written completion dictionary
+(replaced here by the capability catalog, which it did not match),
 but its "AI/ecosystem integration" layer — `JokerAssistantClient`, `CSSClient`,
 `CESClient`, `CDSClient` — was entirely stubbed. Every method on those either
 returned `Ok(vec![])` or a hardcoded placeholder string like `"AI-powered
 hover information"`. None of it was deleted by mistake or regressed; it was
-never real. This project keeps what worked (the protocol layer, the
-completions, a genuinely-functional `LlmClient` that was sitting unused
+never real. This project keeps what worked (the protocol layer, a genuinely-functional `LlmClient` that was sitting unused
 alongside the stubs) and replaces the fake integrations with things that
 actually do something:
 
@@ -43,7 +52,7 @@ actually do something:
 | `JokerAssistantClient` (stub, `Ok(vec![])`) | deleted |
 | `CSSClient::analyze_code` (stub, `Ok(vec![])`) | `crush-frontend::check_source` — real parser |
 | `CESClient` / `CDSClient` (stubs, no methods) | deleted |
-| `get_hover_info` (hardcoded string) | `LlmClient::explain` — real pipefish call |
+| `get_hover_info` (hardcoded string) | catalog, keyword and signature hover; `LlmClient::explain` behind `CRUSH_LSP_LLM_HOVER=1` |
 | `joker.rs`'s `JokerClient` (real, but unused) | not ported yet — see below |
 
 ## Not done yet
