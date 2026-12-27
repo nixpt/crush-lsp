@@ -96,64 +96,294 @@ impl CrushLanguageServer {
     fn completions_for(&self, context: &CodeContext) -> Vec<CompletionSuggestion> {
         let raw: &[(&str, &str, &str, f64)] = match context.kind {
             ContextKind::Filesystem => &[
-                ("read", "Read file contents", "fs.read(path) - Read file contents with capability validation", 0.9),
-                ("write", "Write to file", "fs.write(path, data) - Write data to file with security checks", 0.9),
-                ("list", "List directory", "fs.list(path) - List directory contents", 0.9),
-                ("exists", "Check if path exists", "fs.exists(path) - Check if file/directory exists", 0.9),
-                ("mkdir", "Create directory", "fs.mkdir(path) - Create directory with permissions", 0.9),
-                ("remove", "Remove file/directory", "fs.remove(path) - Remove file or directory", 0.9),
-                ("copy", "Copy file", "fs.copy(src, dst) - Copy file with integrity checks", 0.9),
-                ("move", "Move/rename file", "fs.move(src, dst) - Move or rename file", 0.9),
+                (
+                    "read",
+                    "Read file contents",
+                    "fs.read(path) - Read file contents with capability validation",
+                    0.9,
+                ),
+                (
+                    "write",
+                    "Write to file",
+                    "fs.write(path, data) - Write data to file with security checks",
+                    0.9,
+                ),
+                (
+                    "list",
+                    "List directory",
+                    "fs.list(path) - List directory contents",
+                    0.9,
+                ),
+                (
+                    "exists",
+                    "Check if path exists",
+                    "fs.exists(path) - Check if file/directory exists",
+                    0.9,
+                ),
+                (
+                    "mkdir",
+                    "Create directory",
+                    "fs.mkdir(path) - Create directory with permissions",
+                    0.9,
+                ),
+                (
+                    "remove",
+                    "Remove file/directory",
+                    "fs.remove(path) - Remove file or directory",
+                    0.9,
+                ),
+                (
+                    "copy",
+                    "Copy file",
+                    "fs.copy(src, dst) - Copy file with integrity checks",
+                    0.9,
+                ),
+                (
+                    "move",
+                    "Move/rename file",
+                    "fs.move(src, dst) - Move or rename file",
+                    0.9,
+                ),
             ],
             ContextKind::Network => &[
-                ("connect", "Connect to host", "net.connect(host, port) - Establish network connection", 0.85),
-                ("listen", "Listen for connections", "net.listen(port) - Listen for incoming connections", 0.85),
-                ("send", "Send data", "net.send(socket, data) - Send data over connection", 0.85),
-                ("receive", "Receive data", "net.receive(socket) - Receive data from connection", 0.85),
-                ("close", "Close connection", "net.close(socket) - Close network connection", 0.85),
-                ("resolve", "DNS resolution", "net.resolve(hostname) - Resolve hostname to IP", 0.85),
-                ("ssl_connect", "SSL/TLS connection", "net.ssl_connect(host, port) - Establish encrypted connection", 0.85),
+                (
+                    "connect",
+                    "Connect to host",
+                    "net.connect(host, port) - Establish network connection",
+                    0.85,
+                ),
+                (
+                    "listen",
+                    "Listen for connections",
+                    "net.listen(port) - Listen for incoming connections",
+                    0.85,
+                ),
+                (
+                    "send",
+                    "Send data",
+                    "net.send(socket, data) - Send data over connection",
+                    0.85,
+                ),
+                (
+                    "receive",
+                    "Receive data",
+                    "net.receive(socket) - Receive data from connection",
+                    0.85,
+                ),
+                (
+                    "close",
+                    "Close connection",
+                    "net.close(socket) - Close network connection",
+                    0.85,
+                ),
+                (
+                    "resolve",
+                    "DNS resolution",
+                    "net.resolve(hostname) - Resolve hostname to IP",
+                    0.85,
+                ),
+                (
+                    "ssl_connect",
+                    "SSL/TLS connection",
+                    "net.ssl_connect(host, port) - Establish encrypted connection",
+                    0.85,
+                ),
             ],
             ContextKind::Crypto => &[
-                ("hash", "Hash data", "crypto.hash(data, algorithm) - Hash data with specified algorithm", 0.95),
-                ("encrypt", "Encrypt data", "crypto.encrypt(data, key) - Encrypt data with key", 0.95),
-                ("decrypt", "Decrypt data", "crypto.decrypt(data, key) - Decrypt data with key", 0.95),
-                ("sign", "Sign data", "crypto.sign(data, key) - Create cryptographic signature", 0.95),
-                ("verify", "Verify signature", "crypto.verify(data, signature, key) - Verify cryptographic signature", 0.95),
-                ("random", "Generate random", "crypto.random(bytes) - Generate cryptographically secure random bytes", 0.95),
-                ("keygen", "Generate key", "crypto.keygen(algorithm) - Generate cryptographic key", 0.95),
+                (
+                    "hash",
+                    "Hash data",
+                    "crypto.hash(data, algorithm) - Hash data with specified algorithm",
+                    0.95,
+                ),
+                (
+                    "encrypt",
+                    "Encrypt data",
+                    "crypto.encrypt(data, key) - Encrypt data with key",
+                    0.95,
+                ),
+                (
+                    "decrypt",
+                    "Decrypt data",
+                    "crypto.decrypt(data, key) - Decrypt data with key",
+                    0.95,
+                ),
+                (
+                    "sign",
+                    "Sign data",
+                    "crypto.sign(data, key) - Create cryptographic signature",
+                    0.95,
+                ),
+                (
+                    "verify",
+                    "Verify signature",
+                    "crypto.verify(data, signature, key) - Verify cryptographic signature",
+                    0.95,
+                ),
+                (
+                    "random",
+                    "Generate random",
+                    "crypto.random(bytes) - Generate cryptographically secure random bytes",
+                    0.95,
+                ),
+                (
+                    "keygen",
+                    "Generate key",
+                    "crypto.keygen(algorithm) - Generate cryptographic key",
+                    0.95,
+                ),
             ],
             ContextKind::Database => &[
-                ("connect", "Connect to database", "db.connect(url) - Connect to database instance", 0.88),
-                ("query", "Execute query", "db.query(sql, params) - Execute SQL query", 0.88),
-                ("execute", "Execute statement", "db.execute(sql, params) - Execute SQL statement", 0.88),
-                ("transaction", "Start transaction", "db.transaction() - Start database transaction", 0.88),
-                ("commit", "Commit transaction", "db.commit() - Commit current transaction", 0.88),
-                ("rollback", "Rollback transaction", "db.rollback() - Rollback current transaction", 0.88),
+                (
+                    "connect",
+                    "Connect to database",
+                    "db.connect(url) - Connect to database instance",
+                    0.88,
+                ),
+                (
+                    "query",
+                    "Execute query",
+                    "db.query(sql, params) - Execute SQL query",
+                    0.88,
+                ),
+                (
+                    "execute",
+                    "Execute statement",
+                    "db.execute(sql, params) - Execute SQL statement",
+                    0.88,
+                ),
+                (
+                    "transaction",
+                    "Start transaction",
+                    "db.transaction() - Start database transaction",
+                    0.88,
+                ),
+                (
+                    "commit",
+                    "Commit transaction",
+                    "db.commit() - Commit current transaction",
+                    0.88,
+                ),
+                (
+                    "rollback",
+                    "Rollback transaction",
+                    "db.rollback() - Rollback current transaction",
+                    0.88,
+                ),
             ],
             ContextKind::Capability => &[
-                ("fs.read", "File read capability", "fs.read - Allows reading files", 0.92),
-                ("fs.write", "File write capability", "fs.write - Allows writing files", 0.92),
-                ("net.connect", "Network connect capability", "net.connect - Allows network connections", 0.92),
-                ("process.exec", "Process execution capability", "process.exec - Allows running processes", 0.92),
-                ("crypto.hash", "Crypto hash capability", "crypto.hash - Allows cryptographic hashing", 0.92),
-                ("database.query", "Database query capability", "database.query - Allows database queries", 0.92),
+                (
+                    "fs.read",
+                    "File read capability",
+                    "fs.read - Allows reading files",
+                    0.92,
+                ),
+                (
+                    "fs.write",
+                    "File write capability",
+                    "fs.write - Allows writing files",
+                    0.92,
+                ),
+                (
+                    "net.connect",
+                    "Network connect capability",
+                    "net.connect - Allows network connections",
+                    0.92,
+                ),
+                (
+                    "process.exec",
+                    "Process execution capability",
+                    "process.exec - Allows running processes",
+                    0.92,
+                ),
+                (
+                    "crypto.hash",
+                    "Crypto hash capability",
+                    "crypto.hash - Allows cryptographic hashing",
+                    0.92,
+                ),
+                (
+                    "database.query",
+                    "Database query capability",
+                    "database.query - Allows database queries",
+                    0.92,
+                ),
             ],
             ContextKind::Execution => &[
-                ("run", "Execute command", "exec.run(cmd, args) - Execute command with arguments", 0.87),
-                ("spawn", "Spawn process", "exec.spawn(cmd, args) - Spawn background process", 0.87),
-                ("pipeline", "Create pipeline", "exec.pipeline(cmds) - Create command pipeline", 0.87),
-                ("capture", "Capture output", "exec.capture(cmd, args) - Capture command output", 0.87),
-                ("timeout", "Execute with timeout", "exec.timeout(cmd, args, duration) - Execute with time limit", 0.87),
+                (
+                    "run",
+                    "Execute command",
+                    "exec.run(cmd, args) - Execute command with arguments",
+                    0.87,
+                ),
+                (
+                    "spawn",
+                    "Spawn process",
+                    "exec.spawn(cmd, args) - Spawn background process",
+                    0.87,
+                ),
+                (
+                    "pipeline",
+                    "Create pipeline",
+                    "exec.pipeline(cmds) - Create command pipeline",
+                    0.87,
+                ),
+                (
+                    "capture",
+                    "Capture output",
+                    "exec.capture(cmd, args) - Capture command output",
+                    0.87,
+                ),
+                (
+                    "timeout",
+                    "Execute with timeout",
+                    "exec.timeout(cmd, args, duration) - Execute with time limit",
+                    0.87,
+                ),
             ],
             ContextKind::General => &[
-                ("let", "Variable declaration", "let name = value; - Declare variable", 0.8),
-                ("fn", "Function definition", "fn name(params) { body } - Define function", 0.8),
-                ("if", "Conditional statement", "if condition { body } else { body } - Conditional execution", 0.8),
-                ("for", "Loop statement", "for item in collection { body } - Iterate over collection", 0.8),
-                ("match", "Pattern matching", "match value { pattern => body, ... } - Pattern matching", 0.8),
-                ("struct", "Structure definition", "struct Name { fields } - Define data structure", 0.8),
-                ("enum", "Enumeration definition", "enum Name { Variant1, Variant2 } - Define enumeration", 0.8),
+                (
+                    "let",
+                    "Variable declaration",
+                    "let name = value; - Declare variable",
+                    0.8,
+                ),
+                (
+                    "fn",
+                    "Function definition",
+                    "fn name(params) { body } - Define function",
+                    0.8,
+                ),
+                (
+                    "if",
+                    "Conditional statement",
+                    "if condition { body } else { body } - Conditional execution",
+                    0.8,
+                ),
+                (
+                    "for",
+                    "Loop statement",
+                    "for item in collection { body } - Iterate over collection",
+                    0.8,
+                ),
+                (
+                    "match",
+                    "Pattern matching",
+                    "match value { pattern => body, ... } - Pattern matching",
+                    0.8,
+                ),
+                (
+                    "struct",
+                    "Structure definition",
+                    "struct Name { fields } - Define data structure",
+                    0.8,
+                ),
+                (
+                    "enum",
+                    "Enumeration definition",
+                    "enum Name { Variant1, Variant2 } - Define enumeration",
+                    0.8,
+                ),
             ],
         };
 
@@ -209,8 +439,14 @@ pub fn diagnostics_for(content: &str) -> Vec<Diagnostic> {
                 let col = d.location.col.saturating_sub(1);
                 Diagnostic {
                     range: Range {
-                        start: Position { line, character: col },
-                        end: Position { line, character: col + 1 },
+                        start: Position {
+                            line,
+                            character: col,
+                        },
+                        end: Position {
+                            line,
+                            character: col + 1,
+                        },
                     },
                     severity: Some(severity_of(&d.severity)),
                     code: Some(NumberOrString::String(d.code.to_string())),
@@ -230,8 +466,14 @@ pub fn diagnostics_for(content: &str) -> Vec<Diagnostic> {
             // pass that succeeded.
             vec![Diagnostic {
                 range: Range {
-                    start: Position { line: 0, character: 0 },
-                    end: Position { line: 0, character: 1 },
+                    start: Position {
+                        line: 0,
+                        character: 0,
+                    },
+                    end: Position {
+                        line: 0,
+                        character: 1,
+                    },
                 },
                 severity: Some(DiagnosticSeverity::ERROR),
                 source: Some("crush-lsp".to_string()),
@@ -272,7 +514,6 @@ impl LanguageServer for CrushLanguageServer {
                 )),
                 ..Default::default()
             },
-            ..Default::default()
         })
     }
 
@@ -289,17 +530,27 @@ impl LanguageServer for CrushLanguageServer {
     async fn did_open(&self, params: DidOpenTextDocumentParams) {
         let uri = params.text_document.uri;
         let content = params.text_document.text;
-        self.documents.write().await.insert(uri.clone(), content.clone());
+        self.documents
+            .write()
+            .await
+            .insert(uri.clone(), content.clone());
         let diagnostics = self.real_diagnostics(&content);
-        self.client.publish_diagnostics(uri, diagnostics, None).await;
+        self.client
+            .publish_diagnostics(uri, diagnostics, None)
+            .await;
     }
 
     async fn did_change(&self, params: DidChangeTextDocumentParams) {
         let uri = params.text_document.uri;
         let content = params.content_changes[0].text.clone();
-        self.documents.write().await.insert(uri.clone(), content.clone());
+        self.documents
+            .write()
+            .await
+            .insert(uri.clone(), content.clone());
         let diagnostics = self.real_diagnostics(&content);
-        self.client.publish_diagnostics(uri, diagnostics, None).await;
+        self.client
+            .publish_diagnostics(uri, diagnostics, None)
+            .await;
     }
 
     async fn completion(&self, params: CompletionParams) -> LspResult<Option<CompletionResponse>> {
@@ -348,7 +599,10 @@ impl LanguageServer for CrushLanguageServer {
             })),
             Err(e) => {
                 self.client
-                    .log_message(MessageType::WARNING, format!("crush-lsp: hover LLM call failed: {e}"))
+                    .log_message(
+                        MessageType::WARNING,
+                        format!("crush-lsp: hover LLM call failed: {e}"),
+                    )
                     .await;
                 Ok(None)
             }
@@ -380,7 +634,8 @@ mod tests {
     fn clean_source_has_no_errors() {
         let d = diagnostics_for("2 + 3\n");
         assert!(
-            d.iter().all(|d| d.severity != Some(DiagnosticSeverity::ERROR)),
+            d.iter()
+                .all(|d| d.severity != Some(DiagnosticSeverity::ERROR)),
             "{d:?}"
         );
     }

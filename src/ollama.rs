@@ -12,6 +12,8 @@ pub struct LlmClient {
     model: String,
 }
 
+// `complete` and `fix_suggestion` are not wired to an LSP request yet.
+#[allow(dead_code)]
 impl LlmClient {
     pub fn new() -> Self {
         let base_url = std::env::var("PIPEFISH_URL")
@@ -69,8 +71,11 @@ impl LlmClient {
             Provide only the completion, no explanations.",
             code, cursor_context
         );
-        self.chat(&prompt, Some("You are a helpful code completion assistant."))
-            .await
+        self.chat(
+            &prompt,
+            Some("You are a helpful code completion assistant."),
+        )
+        .await
     }
 
     pub async fn explain(&self, code: &str, line: u32) -> Result<String> {
