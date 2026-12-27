@@ -2,6 +2,12 @@
 
 Every merged PR bumps the version and is tagged vX.Y.Z.
 
+## [0.1.4] - 2026-12-27
+
+- Merge origin/main into agent/griha/LSP-6 (merge-bump, before the version bump)
+- LSP-6: reqwest 0.12 and cargo update; cargo audit is clean
+
+
 ## [0.1.3] - 2026-12-27
 
 - Merge origin/main into agent/griha/LSP-5 (merge-bump, before the version bump)

@@ -1,6 +1,6 @@
 [package]
 name = "crush-lsp"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2021"
 description = "Language Server Protocol implementation for Crush: diagnostics from crush-frontend, completion and hover from the capability catalog and the keyword table."
 license = "MIT OR Apache-2.0"
