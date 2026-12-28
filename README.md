@@ -33,6 +33,10 @@ cargo install --path .
   the cursor is on highlighted. Capabilities show `arg1`, `arg2`... since the
   catalog gives their arity, not their names. Works while the file does not
   parse. Strings, comments, lists and nested calls do not throw the count.
+- **Go to definition.** On a name the file defines with `fn`, `struct` or
+  `let` (keyword aliases too): jumps to it. A shadowed `let` goes to the
+  nearest one above the cursor; a function called before its `fn` still
+  resolves. Same file only.
 - **Optional LLM hover.** With `CRUSH_LSP_LLM_HOVER=1`, a hover on anything
   else asks a local model via [pipefish](https://github.com/nixpt/seahorse)
   (`PIPEFISH_URL`, default `http://127.0.0.1:11450`; model `OLLAMA_MODEL`,
@@ -61,6 +65,9 @@ actually do something:
 | `joker.rs`'s `JokerClient` (real, but unused) | not ported yet — see below |
 
 ## Not done yet
+
+- Go to definition doesn't know function parameters or other files, and its
+  scan, like completion's, reads `fn`/`let` inside a string as a definition.
 
 - Commas between a lambda's own parameters (`|a, b|`) inside a call's
   arguments are counted as argument separators by signature help.
