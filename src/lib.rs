@@ -23,6 +23,7 @@ pub mod assist;
 pub mod catalog;
 pub mod keywords;
 mod ollama;
+pub mod scan;
 pub mod signature;
 
 use ollama::LlmClient;
