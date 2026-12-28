@@ -7,7 +7,7 @@
 
 use crate::{catalog, keywords};
 use tower_lsp::lsp_types::{
-    CompletionItem, CompletionItemKind, Documentation, MarkupContent, MarkupKind, Position,
+    CompletionItem, CompletionItemKind, Documentation, MarkupContent, MarkupKind, Position, Range,
 };
 
 /// The byte offset in `line` of LSP column `character`, which counts UTF-16
@@ -49,24 +49,42 @@ fn word_end(line: &str, col: usize) -> usize {
         .map_or(line.len(), |(i, _)| col + i)
 }
 
-/// A name the document defines.
+/// One definition in the document: where its name is written.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct DocSymbol {
+pub struct Definition {
     pub name: String,
     pub kind: CompletionItemKind,
+    /// The name's range, in LSP (UTF-16) positions.
+    pub range: Range,
 }
 
-/// The functions, structs and variables the document defines. A light scan
-/// rather than a parse, so it still works while the file is half-typed.
-pub fn document_symbols(content: &str) -> Vec<DocSymbol> {
-    let mut out: Vec<DocSymbol> = Vec::new();
-    for raw in content.lines() {
-        let line = raw.split("//").next().unwrap_or("");
-        let words: Vec<&str> = line
-            .split(|c: char| !is_ident(c))
-            .filter(|w| !w.is_empty())
-            .collect();
-        for (i, w) in words.iter().enumerate() {
+/// Every `fn`, `struct` and `let` (skipping `mut`) in the document, in order,
+/// with where its name is written. A light scan rather than a parse, so it
+/// still works while the file is half-typed; `//` and `#` comments are
+/// skipped, and keyword aliases count (`karya`, `函数`).
+pub fn definitions(content: &str) -> Vec<Definition> {
+    let mut out = Vec::new();
+    for (n, raw) in content.lines().enumerate() {
+        let code_end = [raw.find("//"), raw.find('#')]
+            .into_iter()
+            .flatten()
+            .min()
+            .unwrap_or(raw.len());
+        let line = &raw[..code_end];
+        // Words with their byte offsets.
+        let mut words: Vec<(usize, &str)> = Vec::new();
+        let mut start = None;
+        for (i, c) in line.char_indices().chain([(line.len(), ' ')]) {
+            match (is_ident(c), start) {
+                (true, None) => start = Some(i),
+                (false, Some(s)) => {
+                    words.push((s, &line[s..i]));
+                    start = None;
+                }
+                _ => {}
+            }
+        }
+        for (i, (_, w)) in words.iter().enumerate() {
             let kind = match keywords::find(w).map(|k| k.word) {
                 Some("fn") => CompletionItemKind::FUNCTION,
                 Some("struct") => CompletionItemKind::STRUCT,
@@ -74,22 +92,77 @@ pub fn document_symbols(content: &str) -> Vec<DocSymbol> {
                 _ => continue,
             };
             let mut j = i + 1;
-            if words.get(j) == Some(&"mut") {
+            if words.get(j).map(|w| w.1) == Some("mut") {
                 j += 1;
             }
-            let Some(name) = words.get(j) else { continue };
+            let Some(&(at, name)) = words.get(j) else {
+                continue;
+            };
             if keywords::find(name).is_some() || name.starts_with(|c: char| c.is_ascii_digit()) {
                 continue;
             }
-            if !out.iter().any(|s| s.name == *name) {
-                out.push(DocSymbol {
-                    name: name.to_string(),
-                    kind,
-                });
-            }
+            let col = |b: usize| line[..b].encode_utf16().count() as u32;
+            out.push(Definition {
+                name: name.to_string(),
+                kind,
+                range: Range {
+                    start: Position {
+                        line: n as u32,
+                        character: col(at),
+                    },
+                    end: Position {
+                        line: n as u32,
+                        character: col(at + name.len()),
+                    },
+                },
+            });
         }
     }
     out
+}
+
+/// A name the document defines.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DocSymbol {
+    pub name: String,
+    pub kind: CompletionItemKind,
+}
+
+/// The functions, structs and variables the document defines, each once.
+pub fn document_symbols(content: &str) -> Vec<DocSymbol> {
+    let mut out: Vec<DocSymbol> = Vec::new();
+    for d in definitions(content) {
+        if !out.iter().any(|s| s.name == d.name) {
+            out.push(DocSymbol {
+                name: d.name,
+                kind: d.kind,
+            });
+        }
+    }
+    out
+}
+
+/// Where the name under the cursor is defined in this document. A `let`
+/// that is shadowed resolves to the nearest definition at or above the
+/// cursor; otherwise the first one (a function called above its `fn`).
+/// `None` on a member (`x.y`), a capability, or a name defined nowhere.
+pub fn definition(content: &str, pos: Position) -> Option<Range> {
+    let line = line_at(content, pos.line);
+    let col = byte_col(line, pos.character);
+    let (start, end) = (word_start(line, col), word_end(line, col));
+    let word = &line[start..end];
+    if word.is_empty() || word.contains('.') {
+        return None;
+    }
+    let defs: Vec<Definition> = definitions(content)
+        .into_iter()
+        .filter(|d| d.name == word)
+        .collect();
+    defs.iter()
+        .rev()
+        .find(|d| d.range.start.line <= pos.line)
+        .or_else(|| defs.first())
+        .map(|d| d.range)
 }
 
 fn markdown(value: String) -> Documentation {
@@ -352,5 +425,59 @@ mod tests {
         let s = document_symbols("// fn ghost()\nfn real() {}\nlet mut n = 1\nlet 2\n");
         let names: Vec<&str> = s.iter().map(|d| d.name.as_str()).collect();
         assert_eq!(names, ["real", "n"]);
+    }
+
+    #[test]
+    fn definitions_carry_utf16_ranges() {
+        let d = definitions("let 名 = 1\nfn 😀f(a) {}\n  struct P {}");
+        let got: Vec<(&str, u32, u32, u32)> = d
+            .iter()
+            .map(|d| {
+                (
+                    d.name.as_str(),
+                    d.range.start.line,
+                    d.range.start.character,
+                    d.range.end.character,
+                )
+            })
+            .collect();
+        // 😀 is not an identifier character, so `fn 😀f` defines `f`, two
+        // UTF-16 units (one char) after `fn `.
+        assert_eq!(got, [("名", 0, 4, 5), ("f", 1, 5, 6), ("P", 2, 9, 10)]);
+    }
+
+    #[test]
+    fn go_to_a_function_defined_below_its_call() {
+        let src = "let a = area(2, 3)\nfn area(w, h) {\n  return w * h\n}\n";
+        let r = definition(src, at(0, 9)).expect("area");
+        assert_eq!(
+            (r.start.line, r.start.character, r.end.character),
+            (1, 3, 7)
+        );
+    }
+
+    #[test]
+    fn a_shadowed_let_goes_to_the_nearest_one_above() {
+        let src = "let x = 1\nprint(x)\nlet x = 2\nprint(x)\n";
+        assert_eq!(definition(src, at(1, 6)).unwrap().start.line, 0);
+        assert_eq!(definition(src, at(3, 6)).unwrap().start.line, 2);
+    }
+
+    #[test]
+    fn aliases_and_mut_count_and_comments_do_not() {
+        let src = "karya f() {}\nlet mut n = 0 # let ghost = 1\nf()\nn\nghost\n";
+        assert_eq!(definition(src, at(2, 0)).unwrap().start.line, 0);
+        assert_eq!(definition(src, at(3, 0)).unwrap().start.character, 8);
+        assert!(definition(src, at(4, 1)).is_none());
+    }
+
+    #[test]
+    fn no_definition_for_members_capabilities_or_blanks() {
+        let src = "let read = 1\nfs.read(\"a\")\n\n";
+        assert!(
+            definition(src, at(1, 4)).is_none(),
+            "fs.read is a capability"
+        );
+        assert!(definition(src, at(2, 0)).is_none());
     }
 }
